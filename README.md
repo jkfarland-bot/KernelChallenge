@@ -17,6 +17,7 @@ module system and Mathlib v4.35.0-rc2, the minimum toolchain of the
 | `Library/` | Core Lean library (no Mathlib): `SubresLib`, `ArithLib`, `LaneLib`, `CALib`, `SigmaLib`, `Kron`, `Chains` |
 | `Entries/<Problem>/` | The eight competition entries, ported to Lean v4.35.0-rc2 (`Submission.lean`) with the organizers' specification (`Spec.lean`) |
 | `Checks/` | Exposure and kernel checks for each entry (see below) |
+| `repro/` | Reproducibility kit: the organizers' judge on the original files, callgrind counts of the judged check, and the probes behind our bug reports |
 | `original/<problem>/` | The entries exactly as submitted, byte for byte (Lean v4.33.1), and the organizers' specifications, stored as `.lean.orig` so that Lean tooling skips them |
 
 ## The entries

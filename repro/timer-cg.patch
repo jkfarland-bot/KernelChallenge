@@ -1,0 +1,45 @@
+--- timer-kernel/Main.lean
++++ timer-kernel/Main.lean
+@@ -39,6 +39,12 @@
+ @[extern "lean_kernel_timer_perf_disable"]
+ opaque perfDisable : IO Unit
+ 
++@[extern "lean_kernel_timer_cg_start"]
++opaque cgStart : IO Unit
++
++@[extern "lean_kernel_timer_cg_stop"]
++opaque cgStop : IO Unit
++
+ @[extern "lean_kernel_timer_perf_instructions"]
+ opaque perfInstructions : IO String
+ 
+@@ -75,6 +81,7 @@
+   -- needs procfs, not the PMU, so it is unconditional (a no-op stub off Linux).
+   memoryWindowOpen
+   if countInstructions then perfEnable
++  cgStart
+   let started ← IO.monoNanosNow
+   let (result, stopped) ←
+     try
+@@ -82,6 +89,7 @@
+       let stopped ← IO.monoNanosNow
+       pure (result, stopped)
+     finally
++      cgStop
+       -- A kernel exception must not leave the timer's PMU event enabled.
+       if countInstructions then perfDisable
+   -- Read the counter the timer just disabled, before any post-replay work adds to it.
+--- timer-kernel/timer_control.c
++++ timer-kernel/timer_control.c
+@@ -168,3 +168,11 @@
+     return lean_io_result_mk_ok(lean_mk_string("0"));
+ #endif
+ }
++
++#include <valgrind/callgrind.h>
++LEAN_EXPORT lean_obj_res lean_kernel_timer_cg_start(void) {
++    CALLGRIND_START_INSTRUMENTATION; CALLGRIND_TOGGLE_COLLECT;
++    return lean_io_result_mk_ok(lean_box(0)); }
++LEAN_EXPORT lean_obj_res lean_kernel_timer_cg_stop(void) {
++    CALLGRIND_TOGGLE_COLLECT; CALLGRIND_DUMP_STATS; CALLGRIND_STOP_INSTRUMENTATION;
++    return lean_io_result_mk_ok(lean_box(0)); }
