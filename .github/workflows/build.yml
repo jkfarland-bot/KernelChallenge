@@ -1,0 +1,35 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with Lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check that every Lean source is a module
+        run: |
+          bad=0
+          for f in $(find Library Entries Checks -name '*.lean'); do
+            head -1 "$f" | grep -qx 'module' || { echo "not a module: $f"; bad=1; }
+          done
+          exit $bad
+      - name: Check the originals are unchanged
+        run: |
+          cd original
+          md5sum -c ../original/MD5SUMS
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: true
+      - name: Exposure and kernel checks
+        run: lake build Checks

@@ -1,0 +1,21 @@
+name = "KernelChallenge"
+version = "1.0.0"
+defaultTargets = ["KernelLib", "Entries"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "KernelLib"
+srcDir = "Library"
+globs = ["SubresLib.+", "ArithLib.+", "LaneLib.+", "CALib.+", "SigmaLib.+", "Kron.+", "Chains.+"]
+
+[[lean_lib]]
+name = "Entries"
+globs = ["Entries.+"]
+
+[[lean_lib]]
+name = "Checks"
+globs = ["Checks.+"]

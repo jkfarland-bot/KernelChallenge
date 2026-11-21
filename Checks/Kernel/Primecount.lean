@@ -1,0 +1,60 @@
+module
+import Entries.Primecount.Submission
+meta import Lean
+
+set_option maxRecDepth 4000000
+set_option maxHeartbeats 0
+-- case 0 n=0 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 0)
+  let rhs := Lean.mkNatLit 0
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c0, levelParams := [], type := ty, value := pf })
+  logInfo "case 0 ok"
+-- case 1 n=1 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 1)
+  let rhs := Lean.mkNatLit 0
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c1, levelParams := [], type := ty, value := pf })
+  logInfo "case 1 ok"
+-- case 2 n=2 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 2)
+  let rhs := Lean.mkNatLit 1
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c2, levelParams := [], type := ty, value := pf })
+  logInfo "case 2 ok"
+-- case 3 n=10 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 10)
+  let rhs := Lean.mkNatLit 4
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c3, levelParams := [], type := ty, value := pf })
+  logInfo "case 3 ok"
+-- case 4 n=100 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 100)
+  let rhs := Lean.mkNatLit 25
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c4, levelParams := [], type := ty, value := pf })
+  logInfo "case 4 ok"
+-- case 5 n=1000 
+open Lean Meta Elab in
+run_meta do
+  let lhs := Lean.mkApp (Lean.mkConst ``Submission.impl) (Lean.mkNatLit 1000)
+  let rhs := Lean.mkNatLit 168
+  let ty ← mkEq lhs rhs
+  let pf ← mkEqRefl rhs
+  Lean.addDecl (.thmDecl { name := `VCheck.c5, levelParams := [], type := ty, value := pf })
+  logInfo "case 5 ok"

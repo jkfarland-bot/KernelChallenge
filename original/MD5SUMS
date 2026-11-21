@@ -1,0 +1,16 @@
+14fc162449e56566f97deab788d53326  ca-rule110/Spec.lean.orig
+528bf3a11e228e95a5d453988d99ee50  ca-rule110/Submission.lean.orig
+7b607141a580503ff5de97022eb21917  fib/Spec.lean.orig
+1ebccdacefd57858d04748bc97d91153  fib/Submission.lean.orig
+a4b8242fba366a0efbbe9bee1582c759  mertens/Spec.lean.orig
+a0e91ddb03c650eab792025db3627b0d  mertens/Submission.lean.orig
+04afeb8538e06eaa3d66e81062ee80ea  partition/Spec.lean.orig
+ba8adbde295a24b1952fe8a84f33f461  partition/Submission.lean.orig
+37a82ff1e11574ce44ff2d82190ba474  permanent/Spec.lean.orig
+fd9ecda5223ce3dbc770017bc8b74228  permanent/Submission.lean.orig
+667b49eedc680ce423d94bec3e1a6f1c  polydisc/Spec.lean.orig
+193d3b86d955716d324090c5c16fe54c  polydisc/Submission.lean.orig
+d0d789fbc32a266a5555e8d432a507c3  primecount/Spec.lean.orig
+2feb0bb72626affebb9040d918003e42  primecount/Submission.lean.orig
+00b26c86102d08b7c417dd9e6f5e6920  sha256/Spec.lean.orig
+13680a417b4787d0e0563b4f5758d01f  sha256/Submission.lean.orig

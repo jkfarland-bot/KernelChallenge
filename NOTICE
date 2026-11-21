@@ -1,0 +1,8 @@
+KernelChallenge
+Copyright 2026 Joseph S. Farland
+
+This repository includes the problem specifications of the SAIR Lean Kernel Challenge, Stage 1
+(Entries/*/Spec.lean and original/*/Spec.lean.orig), taken unchanged in content from
+https://github.com/SAIRcompetition/lean-kernel-challenge (problems/<problem>/Spec.lean),
+licensed under the Apache License, Version 2.0. In Entries/*/Spec.lean the only change is the
+module header (module, public import, @[expose] public section) required by Lean's module system.
